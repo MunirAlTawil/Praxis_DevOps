@@ -1,0 +1,40 @@
+namespace: munir-workshop
+
+domain: munir.praxis-form.de
+
+frontend:
+  replicas: 1
+  image:
+    repository: ghcr.io/muniraltawil/frontend
+    tag: v1
+  containerPort: 80
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "250m"
+      memory: "256Mi"
+
+backend:
+  replicas: 1
+  image:
+    repository: ghcr.io/muniraltawil/backend
+    tag: v1
+  containerPort: 8080
+  mongodbUri: "mongodb://praxis-form-mongodb.praxis.svc.cluster.local:27017/munir-praxis"
+
+imagePullSecret: ghcr-secret
+
+tls:
+  secretName: munir-praxis-form-tls
+
+clusterIssuer: praxis-form-letsencrypt-prod
+
+grafana:
+  enabled: true
+  "grafana.ini":
+    server:
+      domain: munir.praxis-form.de
+      root_url: "https://munir.praxis-form.de/grafana"
+      serve_from_sub_path: true
